@@ -1,0 +1,19 @@
+# Test and analyzer output
+TestResults/
+testResults.xml
+coverage.xml
+*.log
+
+# Local overrides that should never be committed
+*.local.ps1
+*.secret.ps1
+config.local.psd1
+
+# Editor / OS noise
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.vs/
+Thumbs.db
+desktop.ini
+.DS_Store

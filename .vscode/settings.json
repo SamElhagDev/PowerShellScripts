@@ -1,0 +1,6 @@
+{
+  "powershell.codeFormatting.preset": "OTBS",
+  "powershell.scriptAnalysis.settingsPath": "PSScriptAnalyzerSettings.psd1",
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true
+}
