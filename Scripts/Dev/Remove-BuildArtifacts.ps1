@@ -29,15 +29,15 @@ param(
 )
 
 function Find-ArtifactFolder {
-    param([string]$Folder)
+    param([string]$Folder, [string[]]$Names)
 
     foreach ($child in Get-ChildItem -LiteralPath $Folder -Directory -Force -ErrorAction SilentlyContinue) {
         if ($child.Name -eq '.git') { continue }
-        if ($child.Name -in $Include) {
+        if ($child.Name -in $Names) {
             $child
         }
         else {
-            Find-ArtifactFolder -Folder $child.FullName
+            Find-ArtifactFolder -Folder $child.FullName -Names $Names
         }
     }
 }
@@ -45,7 +45,7 @@ function Find-ArtifactFolder {
 $root = (Resolve-Path $Path).ProviderPath
 $totalBytes = 0L
 
-foreach ($folder in Find-ArtifactFolder -Folder $root) {
+foreach ($folder in Find-ArtifactFolder -Folder $root -Names $Include) {
     $bytes = (Get-ChildItem -LiteralPath $folder.FullName -File -Recurse -Force -ErrorAction SilentlyContinue |
         Measure-Object -Property Length -Sum).Sum
     $relative = $folder.FullName.Substring($root.Length).TrimStart('\', '/')

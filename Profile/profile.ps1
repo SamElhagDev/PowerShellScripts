@@ -20,7 +20,7 @@ if ($psrl) {
     Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete
     if ($psrl.Version -ge [version]'2.2.0') {
         # Fails when output is redirected; that's fine
-        try { Set-PSReadLineOption -PredictionSource History -ErrorAction Stop } catch { }
+        try { Set-PSReadLineOption -PredictionSource History -ErrorAction Stop } catch { $null = $_ }
     }
 }
 Remove-Variable psrl

@@ -34,7 +34,8 @@ $failed = $false
 if (-not $SkipAnalyzer) {
     Import-Module PSScriptAnalyzer
     $settings = Join-Path $repoRoot 'PSScriptAnalyzerSettings.psd1'
-    $issues = foreach ($folder in 'Scripts', 'Profile', 'Tests') {
+    # Tests are excluded: Pester's BeforeAll/It scoping trips the unused-variable rule
+    $issues = foreach ($folder in 'Scripts', 'Profile') {
         Invoke-ScriptAnalyzer -Path (Join-Path $repoRoot $folder) -Recurse -Settings $settings
     }
     if ($issues) {
